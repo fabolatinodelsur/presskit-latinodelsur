@@ -10,7 +10,7 @@ function nieve(ms) {
   (function cuadro(t) {
     for (let i = 0; i < im.data.length; i += 4) {
       const v = Math.random() * 255;
-      im.data[i] = v * .6; im.data[i + 1] = v * .85; im.data[i + 2] = Math.min(255, v + 40); im.data[i + 3] = 255;
+      im.data[i] = v * .5; im.data[i + 1] = v * .55; im.data[i + 2] = Math.min(255, v + 70); im.data[i + 3] = 255;
     }
     c.putImageData(im, 0, 0);
     if (t < fin) requestAnimationFrame(cuadro); else tubo.classList.remove('nieve');

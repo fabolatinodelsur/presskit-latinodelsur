@@ -1,7 +1,7 @@
-@font-face{font-family:"Noto Serif";src:url(fonts/notoserif.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--cobalto:#0f17d3;--tinta:#032536;--destello:#c9ecff;--blanco:#fff;--tubo:#000;
-  --serif:"Noto Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+/* Todos los azules comparten el tono del eléctrico */
+:root{--cobalto:#0f17d3;--tinta:#020448;--medio:#3d5387;--destello:#d4e1fe;--blanco:#fff;--tubo:#000;
+  --sans:Archivo,system-ui,sans-serif;
   --margen:clamp(1.25rem,5vw,5rem);--aire:clamp(4.5rem,10vw,9rem)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -9,8 +9,9 @@ body{font:400 1.125rem/1.55 var(--sans);color:var(--tinta);background:var(--coba
 img{display:block;max-width:100%;height:auto}
 ul{list-style:none;padding:0}
 a{color:inherit}
-h1,h2{font-family:var(--serif);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(2rem,4.6vw,3.75rem)}
+h1,h2,.eco p{font-stretch:125%}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.9vw,3.25rem)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
 section{scroll-margin-top:0}
 
@@ -32,7 +33,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:.35em}
 .firma .acciones{pointer-events:auto}
 .logo{width:132%;max-width:none;margin:0 0 1.5rem -3%;animation:firmar 1.3s .15s cubic-bezier(.5,.1,.3,1) both}
 @keyframes firmar{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}
-h1{font-size:clamp(1.7rem,2.9vw,2.75rem);max-width:15ch;margin-bottom:1.75rem}
+h1{font-size:clamp(1.6rem,2.5vw,2.4rem);max-width:12em;margin-bottom:1.75rem}
 .tele{min-width:0;justify-self:end;width:min(100%,calc((100svh - 14.5rem)*1.3333))}
 .tubo{position:relative;aspect-ratio:4/3;background:var(--tubo);clip-path:url(#crt);overflow:hidden}
 .tubo img{width:100%;height:100%;object-fit:cover}
@@ -65,7 +66,7 @@ h1{font-size:clamp(1.7rem,2.9vw,2.75rem);max-width:15ch;margin-bottom:1.75rem}
 /* EP */
 .ep{color:#fff;padding:0 0 var(--aire);overflow:hidden}
 .muro{white-space:nowrap;padding:1.25rem 0 0 var(--margen)}
-.muro h2,.eco p{font:800 clamp(1.75rem,7.5vw,9rem)/1.1 var(--serif);text-wrap:nowrap;letter-spacing:-.045em}
+.muro h2,.eco p{font-size:6.2vw;font-weight:800;line-height:1.1;text-wrap:nowrap;letter-spacing:-.045em}
 .eco{color:var(--destello)}
 .eco p:nth-child(1){opacity:.62}.eco p:nth-child(2){opacity:.44}.eco p:nth-child(3){opacity:.3}.eco p:nth-child(4){opacity:.18}.eco p:nth-child(5){opacity:.09}
 .ep-datos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(1.5rem,4vw,4rem);padding:clamp(2.5rem,5vw,4.5rem) var(--margen) 0}
@@ -79,11 +80,11 @@ blockquote footer{margin-top:1rem;color:var(--destello)}
 h3{font-size:1.125rem;font-weight:700;color:var(--cobalto);margin-bottom:.5rem}
 .listas a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1.5rem;padding:.8rem 0;text-decoration:none}
 .listas b{font-size:clamp(1.2rem,1.7vw,1.45rem);font-weight:600;line-height:1.3}
-.listas span{color:#3f5a68}
+.listas span{color:var(--medio)}
 .listas a:hover b{color:var(--cobalto);text-decoration:underline;text-underline-offset:.25em}
 
 /* Fotos */
-.fotos{background:var(--tubo);color:#fff;padding:var(--aire) var(--margen)}
+.fotos{background:var(--tinta);color:#fff;padding:var(--aire) var(--margen)}
 .fotos-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
 .fotos ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.75rem) clamp(.75rem,2vw,2rem)}
 .fotos li a{display:block;text-decoration:none}
@@ -93,10 +94,9 @@ h3{font-size:1.125rem;font-weight:700;color:var(--cobalto);margin-bottom:.5rem}
 
 /* Contacto */
 .contacto{color:#fff;padding:var(--aire) var(--margen) 2.5rem}
-.contacto h2{font-size:clamp(2.4rem,7vw,6.5rem);max-width:13ch;letter-spacing:-.04em}
+.contacto h2{font-size:clamp(2rem,6.4vw,6rem);max-width:12em;letter-spacing:-.04em}
 .contacto-cuerpo{margin-top:2.25rem;max-width:40em}
 .contacto-cuerpo>p:first-child{font-size:clamp(1.2rem,1.7vw,1.45rem);max-width:28em;margin-bottom:1.75rem}
-.incluye{margin-top:1.25rem;color:var(--destello)}
 .cierre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-top:var(--aire)}
 .logo-cierre img{width:11rem}
 .cierre ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
@@ -109,7 +109,7 @@ h3{font-size:1.125rem;font-weight:700;color:var(--cobalto);margin-bottom:.5rem}
   .firma{display:contents}
   .logo{order:0;position:relative;z-index:2;width:78%;margin:0 0 -13%;pointer-events:none}
   .tele{order:1;width:100%;justify-self:auto}
-  h1{order:2;margin:1.5rem 0 1.1rem;font-size:1.75rem}
+  h1{order:2;margin:1.5rem 0 1.1rem;font-size:1.6rem}
   .firma .acciones{order:3}
   .canales{grid-template-columns:1fr;gap:0;margin-top:.6rem}
   .canales a{justify-content:space-between;padding:.45rem 0}
